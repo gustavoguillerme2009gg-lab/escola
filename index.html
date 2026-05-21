@@ -1,0 +1,421 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FlashJob | O Primeiro Passo para sua Carreira</title>
+    <style>
+        /* Configurações Globais e Cores */
+        :root {
+            --cor-fundo: #0d0f12;
+            --cor-card: #161a22;
+            --cor-primaria: #00e5ff; /* Azul Elétrico Neon para destaque */
+            --cor-azul-escuro: #0052cc;
+            --cor-texto-principal: #ffffff;
+            --cor-texto-secundario: #94a3b8;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: var(--cor-fundo);
+            color: var(--cor-texto-principal);
+            line-height: 1.6;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        /* Cabeçalho (Navbar) */
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 8%;
+            background-color: rgba(22, 26, 34, 0.8);
+            backdrop-filter: blur(10px);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            border-bottom: 1px solid #222b3c;
+        }
+
+        .logo {
+            font-size: 24px;
+            font-weight: 800;
+            letter-spacing: 1px;
+        }
+
+        .logo span {
+            color: var(--cor-primaria);
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 30px;
+        }
+
+        .nav-links a:hover {
+            color: var(--cor-primaria);
+            transition: 0.3s;
+        }
+
+        .btn-entrar {
+            background: transparent;
+            border: 2px solid var(--cor-primaria);
+            color: var(--cor-primaria);
+            padding: 8px 20px;
+            border-radius: 20px;
+            font-weight: 600;
+            transition: 0.3s;
+        }
+
+        .btn-entrar:hover {
+            background: var(--cor-primaria);
+            color: var(--cor-fundo);
+        }
+
+        /* Seção Principal (Hero) */
+        .hero {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 100px 20px;
+            background: radial-gradient(circle at top, #002244 0%, var(--cor-fundo) 70%);
+        }
+
+        .hero h1 {
+            font-size: 48px;
+            font-weight: 800;
+            margin-bottom: 20px;
+            max-width: 800px;
+        }
+
+        .hero h1 span {
+            color: var(--cor-primaria);
+        }
+
+        .hero p {
+            font-size: 18px;
+            color: var(--cor-texto-secundario);
+            margin-bottom: 40px;
+            max-width: 600px;
+        }
+
+        /* Barra de Pesquisa */
+        .search-container {
+            background: var(--cor-card);
+            padding: 10px;
+            border-radius: 50px;
+            display: flex;
+            width: 100%;
+            max-width: 600px;
+            border: 1px solid #222b3c;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.5);
+        }
+
+        .search-container input {
+            background: transparent;
+            border: none;
+            outline: none;
+            color: white;
+            padding: 10px 20px;
+            font-size: 16px;
+            flex: 1;
+        }
+
+        .search-container button {
+            background: var(--cor-azul-escuro);
+            color: white;
+            border: none;
+            padding: 12px 30px;
+            border-radius: 40px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .search-container button:hover {
+            background: var(--cor-primaria);
+            color: var(--cor-fundo);
+        }
+
+        /* Seção de Categorias Rápidas */
+        .categorias {
+            padding: 60px 8%;
+            text-align: center;
+        }
+
+        .categorias h2 {
+            margin-bottom: 40px;
+            font-size: 28px;
+        }
+
+        .grid-categorias {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 20px;
+        }
+
+        .card-categoria {
+            background: var(--cor-card);
+            padding: 30px 20px;
+            border-radius: 15px;
+            border: 1px solid #222b3c;
+            transition: 0.3s;
+            cursor: pointer;
+        }
+
+        .card-categoria:hover {
+            transform: translateY(-5px);
+            border-color: var(--cor-primaria);
+            box-shadow: 0 5px 15px rgba(0, 229, 255, 0.1);
+        }
+
+        .card-categoria icon {
+            font-size: 32px;
+            display: block;
+            margin-bottom: 15px;
+        }
+
+        .card-categoria h3 {
+            font-size: 18px;
+            margin-bottom: 8px;
+        }
+
+        .card-categoria p {
+            color: var(--cor-texto-secundario);
+            font-size: 14px;
+        }
+
+        /* Seção de Vagas Recentes */
+        .vagas {
+            background-color: rgba(22, 26, 34, 0.4);
+            padding: 80px 8%;
+        }
+
+        .vagas-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 40px;
+        }
+
+        .vagas-header h2 {
+            font-size: 28px;
+        }
+
+        .vagas-header a {
+            color: var(--cor-primaria);
+            font-weight: 600;
+        }
+
+        .lista-vagas {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .card-vaga {
+            background: var(--cor-card);
+            border: 1px solid #222b3c;
+            padding: 25px;
+            border-radius: 15px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            transition: 0.3s;
+        }
+
+        .card-vaga:hover {
+            border-color: var(--cor-azul-escuro);
+        }
+
+        .info-vaga h3 {
+            font-size: 20px;
+            margin-bottom: 5px;
+        }
+
+        .info-vaga .empresa {
+            color: var(--cor-primaria);
+            font-weight: 600;
+            font-size: 14px;
+            margin-bottom: 10px;
+        }
+
+        .detalhes-vaga span {
+            background: #1e293b;
+            color: var(--cor-texto-secundario);
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 12px;
+            margin-right: 10px;
+        }
+
+        .btn-candidatar {
+            background: var(--cor-azul-escuro);
+            color: white;
+            padding: 10px 25px;
+            border-radius: 8px;
+            font-weight: 600;
+            transition: 0.3s;
+        }
+
+        .btn-candidatar:hover {
+            background: var(--cor-primaria);
+            color: var(--cor-fundo);
+        }
+
+        /* Rodapé (Footer) */
+        footer {
+            background: var(--cor-fundo);
+            padding: 40px 8%;
+            text-align: center;
+            border-top: 1px solid #222b3c;
+            color: var(--cor-texto-secundario);
+            font-size: 14px;
+        }
+
+        /* Responsividade para Celulares */
+        @media (max-width: 768px) {
+            header {
+                padding: 20px 4%;
+            }
+            .nav-links {
+                display: none; /* Oculta menu comum em telas pequenas para simplicidade */
+            }
+            .hero h1 {
+                font-size: 32px;
+            }
+            .card-vaga {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 20px;
+            }
+            .btn-candidatar {
+                width: 100%;
+                text-align: center;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Cabeçalho -->
+    <header>
+        <div class="logo"><a href="#">⚡ Flash<span>Job</span></a></div>
+        <ul class="nav-links">
+            <li><a href="#">Buscar Vagas</a></li>
+            <li><a href="#">Dicas de Currículo</a></li>
+            <li><a href="#">Para Empresas</a></li>
+        </ul>
+        <a href="#" class="btn-entrar">Entrar</a>
+    </header>
+
+    <!-- Seção Hero (Boas-vindas) -->
+    <section class="hero">
+        <h1>Conectando estudantes ao <span>primeiro emprego</span> em um clique.</h1>
+        <p>Vagas de estágio, jovem aprendiz e meio período feitas sob medida para quem precisa conciliar os estudos com a carreira.</p>
+        
+        <div class="search-container">
+            <input type="text" placeholder="Qual vaga ou profissão você procura?">
+            <button type="button">Buscar</button>
+        </div>
+    </section>
+
+    <!-- Categorias -->
+    <section class="categorias">
+        <h2>Busca por Categoria</h2>
+        <div class="grid-categorias">
+            <div class="card-categoria">
+                <icon>💼</icon>
+                <h3>Estágios</h3>
+                <p>Para o ensino superior</p>
+            </div>
+            <div class="card-categoria">
+                <icon>🌱</icon>
+                <h3>Jovem Aprendiz</h3>
+                <p>Idade entre 14 e 24 anos</p>
+            </div>
+            <div class="card-categoria">
+                <icon>⏱️</icon>
+                <h3>Meio Período</h3>
+                <p>Turnos de 4h ou 6h diárias</p>
+            </div>
+            <div class="card-categoria">
+                <icon>🏠</icon>
+                <h3>Home Office</h3>
+                <p>Trabalhe de qualquer lugar</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Vagas Recentes -->
+    <section class="vagas">
+        <div class="vagas-header">
+            <h2>Vagas em Destaque</h2>
+            <a href="#">Ver todas as vagas →</a>
+        </div>
+
+        <div class="lista-vagas">
+            <!-- Vaga 1 -->
+            <div class="card-vaga">
+                <div class="info-vaga">
+                    <div class="empresa">TechSoluções BR</div>
+                    <h3>Estágio em Suporte de TI</h3>
+                    <div class="detalhes-vaga">
+                        <span>Flexível / Noturno</span>
+                        <span>Bolsa: R$ 1.200,00</span>
+                        <span>São Paulo - SP</span>
+                    </div>
+                </div>
+                <a href="#" class="btn-candidatar">Quero Esta Vaga</a>
+            </div>
+
+            <!-- Vaga 2 -->
+            <div class="card-vaga">
+                <div class="info-vaga">
+                    <div class="empresa">Logística Express</div>
+                    <h3>Jovem Aprendiz Administrativo</h3>
+                    <div class="detalhes-vaga">
+                        <span>4 horas diárias</span>
+                        <span>Salário Mínimo Proporcional</span>
+                        <span>Remoto</span>
+                    </div>
+                </div>
+                <a href="#" class="btn-candidatar">Quero Esta Vaga</a>
+            </div>
+
+            <!-- Vaga 3 -->
+            <div class="card-vaga">
+                <div class="info-vaga">
+                    <div class="empresa">Studio Criativo</div>
+                    <h3>Assistente de Redes Sociais (Part-time)</h3>
+                    <div class="detalhes-vaga">
+                        <span>6 horas diárias</span>
+                        <span>Bolsa: R$ 900,00</span>
+                        <span>Belo Horizonte - MG</span>
+                    </div>
+                </div>
+                <a href="#" class="btn-candidatar">Quero Esta Vaga</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Rodapé -->
+    <footer>
+        <p>&copy; 2026 FlashJob. Feito com foco no futuro dos estudantes brasileiros.</p>
+    </footer>
+
+</body>
+</html>
